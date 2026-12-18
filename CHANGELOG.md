@@ -3,6 +3,17 @@
 Alle noemenswaardige wijzigingen aan dit project worden hier vastgelegd.
 Volgt [Keep a Changelog](https://keepachangelog.com/) en [SemVer](https://semver.org/).
 
+## [0.128.0] - 2026-12-18
+### Changed — Bezoek gemeten: dewereldvan.ai via de Caddy van theuws-prod
+- Het verkeer liep via een eigen Cloudflare-tunnel rechtstreeks naar de app en kwam daardoor in geen enkele
+  toegangslog. Visitr zag dus geen bezoek, geen herkomst en geen landingspagina's.
+- Nu: gedeelde tunnel van theuws-prod → Caddy (JSON-toegangslog met `Cf-Connecting-Ip`, `Referer`, `User-Agent`)
+  → de app. De web-container staat daarvoor ook op `webnet` (alias `dewereldvan-web`); het siteblok staat in de
+  infra-repo (`inventories/theuws/sites/dewereldvan.caddy`, met `X-Forwarded-Proto https` en zonder buffering
+  voor MCP en streams).
+- De eigen tunnel blijft draaien als terugweg: zet de CNAME's van dewereldvan.ai, www en app terug naar
+  `b31c35e8-….cfargotunnel.com`.
+
 ## [0.127.0] - 2026-11-27
 ### Changed — Gek genoeg: mobiel doorgelicht en gerepareerd
 - **Tekst over tekst**: op de schermen met een schuif (de lijn, je geboortejaar) schoof de uitkomst over de

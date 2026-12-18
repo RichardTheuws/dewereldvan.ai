@@ -21,9 +21,16 @@ services:
       timeout: 5s
       retries: 5
       start_period: 20s
-    # No host port published — only reachable via cloudflared on the compose network.
+    # No host port published. Publiek verkeer komt via de gedeelde tunnel en Caddy van theuws-prod (webnet,
+    # siteblok infra/ansible/inventories/theuws/sites/dewereldvan.caddy → dewereldvan-web:8000), zodat het in
+    # de toegangslog staat die Visitr leest. Lokaal eenmalig: `docker network create webnet`.
     expose:
       - "8000"
+    networks:
+      default:
+      webnet:
+        aliases:
+          - dewereldvan-web
     volumes:
       - outbox:/app/data
 
@@ -43,6 +50,8 @@ services:
       timeout: 5s
       retries: 5
 
+  # Eigen tunnel (b31c35e8…): sinds 0.128.0 wijst de DNS naar de gedeelde tunnel van theuws-prod. Deze blijft
+  # draaien als terugweg: CNAME's van dewereldvan.ai, www en app terug naar b31c35e8-….cfargotunnel.com.
   cloudflared:
     image: cloudflare/cloudflared:2026.10.7
     logging: *default-logging
@@ -57,6 +66,10 @@ services:
     depends_on:
       - web
     restart: unless-stopped
+
+networks:
+  webnet:
+    external: true
 
 volumes:
   pgdata:

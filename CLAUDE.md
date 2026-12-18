@@ -57,6 +57,7 @@ Dit project gebruikt uitgebreide context-documentatie:
 ## Quick Start (Fase 0 — fundering staat)
 ```bash
 cp .env.example .env          # vul SECRET_KEY (openssl rand -hex 32) en TUNNEL_TOKEN
+docker network create webnet   # eenmalig: web hangt ook aan webnet (Caddy op theuws-prod)
 docker compose up -d --build  # web + postgres + cloudflared
 # migraties draaien automatisch bij start (CMD: alembic upgrade head)
 curl -s http://localhost:8000/healthz   # → {"status":"ok"} (binnen het compose-netwerk)
@@ -78,7 +79,9 @@ E-mail in dev (`EMAIL_BACKEND=console`) wordt gelogd én naar `data/outbox/` ges
 
 ## Deployment
 Draait op Hetzner: `theuws-prod:/srv/apps/dewereldvan-app` (Docker Compose, eigenaar `deploy`, gebouwd op de
-server, amd64), geëxposeerd met de eigen `dewereldvan-app`-tunnel. Geen open poorten.
+server, amd64), geëxposeerd via de gedeelde tunnel en Caddy van theuws-prod (siteblok
+`infra/ansible/inventories/theuws/sites/dewereldvan.caddy`, zodat Visitr het bezoek ziet); de eigen
+`dewereldvan-app`-tunnel draait nog als terugweg. Geen open poorten.
 
 ```bash
 scripts/deploy.sh   # eerst committen + pushen; levert alleen de gepushte main

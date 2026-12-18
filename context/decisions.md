@@ -571,3 +571,22 @@ de pagina leesbaar, toegankelijk en bruikbaar is zonder WebGL.
 **Gevolgen**: een nieuwe three.js-versie betekent een nieuw bestand met een nieuwe naam (statics zijn immutable
 gecachet). De werelden zijn alleen op een MacBook op snelheid gemeten (120 beelden per seconde); voor trage
 telefoons schakelt de resolutie automatisch terug.
+
+
+## [2026-12-18] Verkeer via de gedeelde Caddy van theuws-prod, niet via de eigen tunnel
+
+**Context**: Visitr meet bezoek uit de Caddy-toegangslogs. dewereldvan.ai liep via een eigen tunnel rechtstreeks
+naar de app en kwam in geen log; verkeer en herkomst waren onbekend (dev-actie meetdekking-dewereldvan).
+
+**Beslissing**: de hostnames naar de gedeelde tunnel van theuws-prod (`infra/scripts/cutover.py theuws-prod-01`),
+door Caddy naar `dewereldvan-web:8000` op `webnet`. Hetzelfde pad als de andere sites op theuws-prod.
+
+**Alternatieven**:
+- Een eigen JSON-log in de app (middleware) die Visitr apart ophaalt: afgewezen. Tweede logformaat en tweede
+  ophaalroute, terwijl de Caddy-log van theuws-prod al elke 4 uur binnenkomt.
+- De eigen tunnel naar `caddy:80` laten wijzen: afgewezen. Dan moet de sidecar op `webnet` en blijft dewereldvan de
+  enige site met een afwijkende tunnel.
+
+**Gevolgen**: een siteblok in de infra-repo hoort nu bij de app. De eigen tunnel blijft voorlopig als terugweg; hij
+kan weg zodra de nieuwe route een paar weken stabiel loopt.
+
