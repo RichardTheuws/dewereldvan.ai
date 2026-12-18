@@ -29,7 +29,7 @@ Bezoeker ──HTTPS──► Cloudflare (DNS + WAF + Tunnel edge)
    concierge,
    discovery)
 ```
-Sinds 0.128.0 (2026-12-18) wijzen **dewereldvan.ai**, `www` en **app.dewereldvan.ai** naar de gedeelde tunnel van theuws-prod (`theuws-prod-01`) → Caddy (`caddy:80`, siteblok `infra/ansible/inventories/theuws/sites/dewereldvan.caddy`) → `dewereldvan-web:8000` op `webnet`. Zo staat het bezoek in de Caddy-toegangslog die Visitr leest. De eigen tunnel (`dewereldvan-app`, sidecar `cloudflared`, ingress naar `web:8000`) draait nog als terugweg. Op Hetzner sinds 2026-11-04 (`/srv/apps/dewereldvan-app`); deploy met `scripts/deploy.sh`. MCP-server gemount op `/mcp` (eigen Bearer-auth; zonder token alleen de openbare gids).
+Sinds 0.128.0 (2026-12-18) wijzen **dewereldvan.ai**, `www` en **app.dewereldvan.ai** naar de gedeelde tunnel van theuws-prod (`theuws-prod-01`) → Caddy (`caddy:80`, siteblok `infra/ansible/inventories/theuws/sites/dewereldvan.caddy`) → `dewereldvan-web:8000` op `webnet`. Zo staat het bezoek in de Caddy-toegangslog die Visitr leest. De eigen tunnel (`dewereldvan-app`, sidecar `cloudflared`, ingress naar `web:8000`) draait nog als terugweg. Op Hetzner sinds 2026-11-04 (`/srv/apps/dewereldvan-app`); deploy met `scripts/deploy.sh`. Meetpunt `POST /api/stap?s=geladen` (`routers/meetstap.py`, buiten CSRF, bewaart niets) voor bevestigd mens in Visitr. MCP-server gemount op `/mcp` (eigen Bearer-auth; zonder token alleen de openbare gids).
 
 ## Componenten (`app/`)
 - **routers/** (21): HTTP-endpoints (zie route-inventaris). **services/**: de logica

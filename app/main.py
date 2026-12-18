@@ -42,6 +42,7 @@ from app.routers import (
     ideas,
     inquiries,
     invite,
+    meetstap,
     members,
     notifications,
     onboarding,
@@ -322,6 +323,8 @@ def create_app() -> FastAPI:
     # Groep-invite-link (PRD-verificatie-links §0): één deelbare WhatsApp-link →
     # direct profiel bouwen (pre-approved) + admin-generatie.
     app.include_router(invite.router)
+    # Meetpunt voor Visitr: de stap "geladen" (bevestigd mens in de toegangslog). Doet verder niets.
+    app.include_router(meetstap.router)
 
     return app
 

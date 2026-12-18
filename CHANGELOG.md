@@ -3,6 +3,16 @@
 Alle noemenswaardige wijzigingen aan dit project worden hier vastgelegd.
 Volgt [Keep a Changelog](https://keepachangelog.com/) en [SemVer](https://semver.org/).
 
+## [0.129.0] - 2026-12-18
+### Added — Meetpunt voor Visitr: bevestigd mens
+- `POST /api/stap?s=geladen`: elke pagina met `_seo_head.html` (behalve `/admin`) stuurt bij het laden één
+  `navigator.sendBeacon`. Visitr telt een landing in de toegangslog pas als bevestigd mens als dat verzoek erbij
+  hoort; dewereldvan heeft geen Next.js, dus zonder meetpunt bleef dat gat open. Zelfde contract als Stuurby en
+  visitr.theuws.com: bekende stap 204, anders 400. Geen cookie, geen nummer, geen pad; alleen `utm_campaign` en
+  `?bron=` uit de link (elk hooguit 60 tekens) staan in de URL, en de app bewaart niets.
+- Het pad staat buiten de CSRF-controle (sendBeacon stuurt geen eigen headers); precies dit pad, geen prefix.
+- 14 tests (`tests/test_meetstap.py`).
+
 ## [0.128.0] - 2026-12-18
 ### Changed — Bezoek gemeten: dewereldvan.ai via de Caddy van theuws-prod
 - Het verkeer liep via een eigen Cloudflare-tunnel rechtstreeks naar de app en kwam daardoor in geen enkele

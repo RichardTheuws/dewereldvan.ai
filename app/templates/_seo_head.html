@@ -12,6 +12,11 @@
    - jsonld       (dict|None)       : schema.org payload (alleen publiek).
 #}
 <title>{{ seo_title }}</title>
+{# Visitr: de stap "geladen" (bevestigd mens in de toegangslog, 0.129.0). Geen cookie, geen nummer, geen pad; alleen
+   utm_campaign en ?bron= uit de link, elk hooguit 60 tekens. De server antwoordt 204 en bewaart niets. Niet op /admin. #}
+{% if not (request is defined and request.url.path.startswith("/admin")) %}
+<script>(function(){try{var z=new URLSearchParams(location.search),a="/api/stap?s=geladen&c="+encodeURIComponent((z.get("utm_campaign")||"").slice(0,60))+"&b="+encodeURIComponent((z.get("bron")||"").slice(0,60));if(!(navigator.sendBeacon&&navigator.sendBeacon(a)))fetch(a,{method:"POST",keepalive:true});}catch(e){}})();</script>
+{% endif %}
 {% if noindex %}
 <meta name="robots" content="noindex">
 {% else %}

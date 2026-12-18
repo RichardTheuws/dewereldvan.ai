@@ -67,6 +67,12 @@ class CSRFMiddleware:
             await self.app(scope, receive, send)
             return
 
+        # Het meetpunt voor Visitr (POST /api/stap?s=geladen) komt van navigator.sendBeacon,
+        # zonder eigen headers. Het doet niets en bewaart niets (app/routers/meetstap.py).
+        if scope.get("path", "") == "/api/stap":
+            await self.app(scope, receive, send)
+            return
+
         request = Request(scope, receive=receive)
         expected = get_csrf_token(request)  # mints + stores on first use
 
