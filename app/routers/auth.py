@@ -290,18 +290,22 @@ def verify_confirm(
     """
     result = magic_link_service.peek_link(db, token)
     if not result.ok:
-        return _render(
+        resp = _render(
             request,
             "auth/login_error.html",
             {"reason": _VERIFY_REASONS.get(result.status, "Deze inloglink is ongeldig.")},
             status_code=400,
         )
-    assert result.member is not None
-    return _render(
-        request,
-        "auth/verify_confirm.html",
-        {"token": token, "name": result.member.name},
-    )
+    else:
+        assert result.member is not None
+        resp = _render(
+            request,
+            "auth/verify_confirm.html",
+            {"token": token, "name": result.member.name},
+        )
+    # Het token staat in de URL: geen Referer naar /static of elders (0.129.1, zie _seo_head.html).
+    resp.headers["Referrer-Policy"] = "no-referrer"
+    return resp
 
 
 @router.post("/auth/verify", response_class=HTMLResponse)

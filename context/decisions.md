@@ -590,3 +590,24 @@ door Caddy naar `dewereldvan-web:8000` op `webnet`. Hetzelfde pad als de andere 
 **Gevolgen**: een siteblok in de infra-repo hoort nu bij de app. De eigen tunnel blijft voorlopig als terugweg; hij
 kan weg zodra de nieuwe route een paar weken stabiel loopt.
 
+
+
+## [2026-12-19] Proxy-headers alleen van Caddy en de eigen cloudflared
+
+**Context**: sinds 0.128.0 hangt de app aan het gedeelde `webnet`, waar elke container van theuws-prod
+`dewereldvan-web:8000` direct kan bereiken. De app geloofde `CF-Connecting-IP` en `X-Forwarded-*` van iedereen
+(code-review 0.128–0.129, bevinding 4; live nagebootst).
+
+**Beslissing**: `TrustedProxyMiddleware` (`app/proxy_trust.py`) vertrouwt die headers alleen van de hosts in
+`TRUSTED_PROXIES` (standaard `caddy,cloudflared`, opgezocht via Docker-DNS, met cache en direct opnieuw opzoeken
+bij een onbekend adres). Van andere hosts worden ze weggehaald.
+
+**Alternatieven**:
+- Het subnet van webnet vertrouwen: afgewezen. Daar staan juist de andere containers.
+- Een geheim header-token van Caddy naar de app: afgewezen. Een geheim in het siteblok in git, en een tweede plek
+  om te roteren.
+- Caddy `CF-Connecting-IP` laten overschrijven: afgewezen als enige maatregel. Dat helpt niet tegen een container
+  die Caddy overslaat.
+
+**Gevolgen**: draait er ooit een andere proxy vóór de app, dan moet die in `TRUSTED_PROXIES`, anders ziet de app
+het adres van die proxy (veilig: één emmer, geen spoof).

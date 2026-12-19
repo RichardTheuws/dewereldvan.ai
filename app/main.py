@@ -21,13 +21,13 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.sessions import SessionMiddleware
-from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
 
 from app.config import settings
 from app.csrf import CSRFMiddleware, get_csrf_token
 from app.db import engine, get_db
 from app.deps import _RedirectToLogin, current_member
 from app.models import Member, MemberStatus
+from app.proxy_trust import TrustedProxyMiddleware
 from app.routers import (
     admin,
     ai_profile,
@@ -238,10 +238,11 @@ def create_app() -> FastAPI:
         # http hop and the Secure cookie is still issued.
         https_only=True,
     )
-    # Trust the forwarded proto/host from the Cloudflare tunnel (the only
-    # supported ingress). Added last so it runs first and the corrected scheme
+    # Trust the forwarded proto/IP only from our own proxies (Caddy on webnet, the own
+    # cloudflared): webnet is shared, so any container there can reach the app directly
+    # (0.129.1, app/proxy_trust.py). Added last so it runs first and the corrected scheme
     # is visible to the session/CSRF layers.
-    app.add_middleware(ProxyHeadersMiddleware, trusted_hosts="*")
+    app.add_middleware(TrustedProxyMiddleware, trusted=settings.trusted_proxies)
 
     # /static is immutable-cachebaar: alle asset-links busten al met
     # ?v={{ asset_ver }} (file-mtime). Zonder expliciete Cache-Control cachet

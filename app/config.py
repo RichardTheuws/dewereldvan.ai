@@ -10,7 +10,7 @@ class Settings(BaseSettings):
         env_file=".env", env_file_encoding="utf-8", extra="ignore"
     )
 
-    database_url: str = "postgresql+psycopg://app:app@postgres:5432/dewereldvan"
+    database_url: str = "postgresql+psycopg://app:app@dewereldvan-postgres:5432/dewereldvan"
     secret_key: str  # REQUIRED, no default — session signing + token salt
     base_url: str = "https://dewereldvan.ai"
     email_backend: str = "console"  # "console" | "resend" | "cloudflare"
@@ -36,6 +36,10 @@ class Settings(BaseSettings):
     rate_limit_magic_per_hour: int = 5
     # Max anonymous open registrations accepted per source IP per hour.
     rate_limit_register_per_hour: int = 5
+    # Hosts waarvan CF-Connecting-IP en X-Forwarded-* geloofd worden (app/proxy_trust.py):
+    # Docker-namen, IP's of CIDR's, komma-gescheiden; "*" = iedereen (alleen lokaal).
+    # Standaard Caddy op webnet en de eigen cloudflared.
+    trusted_proxies: str = "caddy,cloudflared"
 
     # --- AI-native profielbouw (F1-F3) ---
     # The anthropic SDK reads ANTHROPIC_API_KEY from env itself; we also expose it

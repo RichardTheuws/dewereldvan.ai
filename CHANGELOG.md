@@ -3,6 +3,22 @@
 Alle noemenswaardige wijzigingen aan dit project worden hier vastgelegd.
 Volgt [Keep a Changelog](https://keepachangelog.com/) en [SemVer](https://semver.org/).
 
+## [0.129.1] - 2026-12-19
+### Security — Code-review 0.128–0.129 opgevolgd
+- **Proxy-headers alleen van de eigen proxies** (`app/proxy_trust.py`): sinds 0.128.0 kan elke container op het
+  gedeelde webnet `dewereldvan-web:8000` rechtstreeks bereiken, en `ProxyHeadersMiddleware(trusted_hosts="*")`
+  plus `security.client_ip` geloofden dan elk opgegeven `CF-Connecting-IP`/`X-Forwarded-For` (live nagebootst
+  vanaf webnet). Nu alleen van `TRUSTED_PROXIES` (standaard `caddy,cloudflared`, via Docker-DNS); van elke andere
+  host verdwijnen die headers en telt het echte adres. Een nieuw Caddy-adres wordt meteen opgezocht.
+- **Geen token in Referer of meetstap**: `/auth/verify` en `/uitnodiging/<token>` sturen `Referrer-Policy:
+  no-referrer` (header + meta) en geen `/api/stap`-baken meer. De Caddy-log zelf vervangt tokens door `REDACTED`
+  (infra 0.54.1). In de log en bij Visitr stonden er 0: sinds 16-11 is er geen inloglink gemaakt.
+- **Eigen naam voor de database**: `postgres` heeft de alias `dewereldvan-postgres` en `DATABASE_URL` wijst daarheen
+  (1Password-item bijgewerkt), zodat een kale `postgres` van een andere stack op webnet nooit kan meeliften.
+- Niet veranderd, wel nagelopen: de per-IP-limieten zagen ná 0.128.0 nog steeds het echte bezoekers-IP (Caddy zet
+  `X-Forwarded-For` uit `CF-Connecting-IP`; live gemeten), en niemand op webnet roept de kale naam `web` aan.
+- 11 tests (`tests/test_proxy_trust.py`).
+
 ## [0.129.0] - 2026-12-18
 ### Added — Meetpunt voor Visitr: bevestigd mens
 - `POST /api/stap?s=geladen`: elke pagina met `_seo_head.html` (behalve `/admin`) stuurt bij het laden één

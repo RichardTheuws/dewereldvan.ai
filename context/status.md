@@ -5,8 +5,11 @@
 > "waar staan we"-waarheid; raakt het achter, dan misleidt het. Houd het kort —
 > details staan in `CHANGELOG.md`, de PRD's en de memory (zie pointers onderaan).
 
-**Laatste update**: 2026-12-18 · **Versie**: 0.129.0 · **Branch**: `main`
+**Laatste update**: 2026-12-19 · **Versie**: 0.129.1 · **Branch**: `main`
 
+> **0.129.1** — Code-review opgevolgd: proxy-headers alleen van Caddy/eigen cloudflared, geen token in
+> Referer, baken of Caddy-log, database op eigen naam `dewereldvan-postgres`.
+>
 > **0.129.0** — Meetpunt `POST /api/stap?s=geladen` op elke publieke pagina: Visitr ziet bevestigd mens.
 >
 > **0.128.0** — Meetdekking: dewereldvan.ai loopt via de gedeelde tunnel en Caddy van theuws-prod, zodat

@@ -37,6 +37,12 @@ services:
   postgres:
     image: postgres:16
     logging: *default-logging
+    # Eigen naam: web hangt ook aan het gedeelde webnet, en een kale "postgres" kan daar ooit een andere stack
+    # betekenen. DATABASE_URL wijst naar dewereldvan-postgres (0.129.1).
+    networks:
+      default:
+        aliases:
+          - dewereldvan-postgres
     environment:
       POSTGRES_USER: app
       POSTGRES_PASSWORD: app

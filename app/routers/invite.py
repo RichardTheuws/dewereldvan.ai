@@ -67,8 +67,12 @@ def invite_landing(
 ) -> HTMLResponse:
     invite = group_invite_service.validate(db, token)
     if invite is None:
-        return _render(request, "invite/expired.html", status_code=410)
-    return _render(request, "invite/landing.html", {"token": token})
+        resp = _render(request, "invite/expired.html", status_code=410)
+    else:
+        resp = _render(request, "invite/landing.html", {"token": token})
+    # Het token staat in het pad: geen Referer naar /static of elders (0.129.1, zie _seo_head.html).
+    resp.headers["Referrer-Policy"] = "no-referrer"
+    return resp
 
 
 @router.post("/uitnodiging/{token}", response_class=HTMLResponse)

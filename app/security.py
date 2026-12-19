@@ -110,8 +110,9 @@ def client_ip(request: Request) -> str:
 
     Achter de Cloudflare Tunnel is ``request.client.host`` altijd het ene
     upstream-IP → waardeloos voor per-IP-limieten. Cloudflare zet ``CF-Connecting-IP``
-    op de echte bezoeker-IP, en de Tunnel is de enige weg naar binnen, dus de
-    bezoeker kan die header niet spoofen (doc §2.1).
+    op de echte bezoeker-IP. De header komt hier alleen aan als de verbinding van
+    Caddy of de eigen cloudflared komt: ``TrustedProxyMiddleware`` haalt hem weg bij
+    elke andere host op het gedeelde webnet (0.129.1), dus spoofen kan niet.
 
     Faal-veilig (doc §risico 3): ontbreekt de header, val terug op
     ``request.client.host``; ontbreekt ook dat → ``"unknown"`` (behandeld als
