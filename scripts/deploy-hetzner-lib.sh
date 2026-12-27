@@ -191,12 +191,16 @@ hz_wait_exact() {
     hz_die "$url does not serve $want after $((tries * 5)) s"
 }
 
-# Cloudflare API token for cache purges: the first Token line under the "## Account API Token" heading of the shared
-# credentials file (section-anchored: the file holds several tokens). Prints nothing and returns 1 if not found.
+# Cloudflare API token for cache purges: from the login keychain of the MacBook (item cloudflare-purge, may only read zones
+# and purge; source: 1Password, see server-mini-development/docs/DRAAIBOEK_CLOUDFLARE.md). Until the token rotation the
+# keychain item does not exist and the first Token line under "## Account API Token" in the shared credentials file is
+# used. Prints nothing and returns 1 if not found. HZ_CF_CRED forces the file (tests).
 hz_cf_token() {
-    local cred="${HZ_CF_CRED:-$HOME/Documents/server-mini-development/credentials/cloudflare.md}" token
-    [[ -r "$cred" ]] || return 1
-    token=$(awk '/^## Account API Token/{f=1} f && /\*\*Token\*\*:/{sub(/.*\*\*Token\*\*:[[:space:]]*`?/, ""); sub(/`.*/, ""); gsub(/[[:space:]]/, ""); print; exit}' "$cred")
+    local cred="${HZ_CF_CRED:-$HOME/Documents/server-mini-development/credentials/cloudflare.md}" token=""
+    [[ -n "${HZ_CF_CRED:-}" ]] || token=$(security find-generic-password -s cloudflare-purge -w 2>/dev/null) || token=""
+    if [[ -z "$token" && -r "$cred" ]]; then
+        token=$(awk '/^## Account API Token/{f=1} f && /\*\*Token\*\*:/{sub(/.*\*\*Token\*\*:[[:space:]]*`?/, ""); sub(/`.*/, ""); gsub(/[[:space:]]/, ""); print; exit}' "$cred")
+    fi
     [[ -n "$token" ]] || return 1
     printf '%s\n' "$token"
 }

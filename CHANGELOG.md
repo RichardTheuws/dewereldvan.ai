@@ -3,6 +3,11 @@
 Alle noemenswaardige wijzigingen aan dit project worden hier vastgelegd.
 Volgt [Keep a Changelog](https://keepachangelog.com/) en [SemVer](https://semver.org/).
 
+## [0.129.2] - 2026-12-27
+
+### Changed
+- `scripts/deploy-hetzner-lib.sh`: `hz_cf_token` uit het sjabloon overgenomen (verder niets): eerst de sleutelhanger (`cloudflare-purge`), tot de Cloudflare-tokenwissel `credentials/cloudflare.md`. Niet uitgerold.
+
 ## [0.129.1] - 2026-12-19
 ### Security — Code-review 0.128–0.129 opgevolgd
 - **Proxy-headers alleen van de eigen proxies** (`app/proxy_trust.py`): sinds 0.128.0 kan elke container op het
