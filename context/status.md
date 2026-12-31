@@ -8,7 +8,7 @@
 **Laatste update**: 2026-12-31 · **Versie**: 0.129.4 · **Branch**: `main`
 
 > **0.129.4** — Pillow, python-multipart en mcp bijgewerkt (beveiliging) en de webcontainer draait niet meer als
-> root. `scripts/deploy.sh` zet het uploadvolume daarvoor op naam van `app`. Nog uit te rollen.
+> root. `scripts/deploy.sh` zet het uploadvolume daarvoor op naam van `app`. Live sinds 2026-12-31.
 >
 > **0.129.3** — Testcontainers opruimen met `docker rm -fv`, zodat het naamloze volume niet blijft staan.
 >
