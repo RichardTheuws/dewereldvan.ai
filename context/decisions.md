@@ -611,3 +611,18 @@ bij een onbekend adres). Van andere hosts worden ze weggehaald.
 
 **Gevolgen**: draait er ooit een andere proxy vóór de app, dan moet die in `TRUSTED_PROXIES`, anders ziet de app
 het adres van die proxy (veilig: één emmer, geen spoof).
+
+## [2026-12-31] Telpunt telt leden uit de database, zonder nieuwe opslag
+
+**Context**: Visitr ziet het bezoek, maar niet of er iemand lid wordt.
+
+**Beslissing**: een alleen-lezen telpunt op de ledentabel. Alleen `approved`, geen admins of testadressen. Als bron
+telt alleen wat de database al weet: `uitnodiging`.
+
+**Alternatieven**:
+- Meetpunt in de browser (`ws-meet`): afgewezen. Telt ook spam en testaccounts.
+- `?bron=`/`utm_source` bij het lid bewaren: niet gedaan. Dat is een nieuw gegeven per persoon en vraagt eerst een
+  aangepaste privacytekst.
+
+**Gevolgen**: aanmeldingen via het open formulier staan alleen in het totaal. Een lid dat zich wist, verdwijnt uit
+eerdere tellingen.

@@ -73,6 +73,12 @@ class CSRFMiddleware:
             await self.app(scope, receive, send)
             return
 
+        # Het telpunt voor Visitr is server-naar-server met een eigen geheim en alleen GET:
+        # geen sessie aanraken, dus ook geen cookie in het antwoord (app/routers/metrics.py).
+        if scope.get("path", "") == "/api/metrics/aanvragen":
+            await self.app(scope, receive, send)
+            return
+
         request = Request(scope, receive=receive)
         expected = get_csrf_token(request)  # mints + stores on first use
 

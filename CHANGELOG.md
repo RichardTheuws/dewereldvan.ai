@@ -3,6 +3,16 @@
 Alle noemenswaardige wijzigingen aan dit project worden hier vastgelegd.
 Volgt [Keep a Changelog](https://keepachangelog.com/) en [SemVer](https://semver.org/).
 
+## [0.130.0] - 2026-12-31
+### Added — Telpunt voor Visitr: aanmeldingen per bron
+- `GET /api/metrics/aanvragen?van=JJJJ-MM-DD&tot=JJJJ-MM-DD` met header `x-metrics-secret` (`METRICS_SECRET`):
+  tekst met `domein<TAB>bron<TAB>aantal` en `__totaal__`. Niets is 200 leeg, geen toegang 401, database weg 503,
+  onbruikbare periode 400. Alleen aantallen; geen sessie, geen cookie.
+- Geteld: nu goedgekeurde leden, op aanmelddag (Nederlandse tijd). Niet de wachtrij, spam, geschorst, admins of
+  testadressen (gereserveerde testdomeinen, `+test`). Bron is alleen bekend voor de groeps-uitnodiging
+  (`uitnodiging`). Betalingen bestaan op dit platform niet. Er wordt niets nieuws opgeslagen.
+- `tzdata` in `requirements.txt` voor de tijdzone in de slanke image.
+
 ## [0.129.4] - 2026-12-31
 
 ### Security

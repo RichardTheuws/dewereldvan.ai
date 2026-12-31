@@ -44,6 +44,7 @@ from app.routers import (
     invite,
     meetstap,
     members,
+    metrics,
     notifications,
     onboarding,
     photo,
@@ -326,6 +327,8 @@ def create_app() -> FastAPI:
     app.include_router(invite.router)
     # Meetpunt voor Visitr: de stap "geladen" (bevestigd mens in de toegangslog). Doet verder niets.
     app.include_router(meetstap.router)
+    # Telpunt voor Visitr: aantallen nieuwe aanmeldingen, achter een eigen geheim.
+    app.include_router(metrics.router)
 
     return app
 

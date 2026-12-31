@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     welcome_link_ttl_hours: int = 72
     pending_expiry_days: int = 14
     admin_emails: str = ""  # comma-separated; bootstrap admin role on approval/login
+    # Telpunt voor Visitr (GET /api/metrics/aanvragen). Leeg = dicht (401).
+    metrics_secret: str = ""
     session_max_age_sec: int = 60 * 60 * 24 * 14  # 14d signed cookie
     console_email_dir: str = "data/outbox"
     rate_limit_magic_per_hour: int = 5

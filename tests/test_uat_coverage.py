@@ -142,6 +142,8 @@ INFRA = {
     "/makers.json",
     "/llms.txt",
     "/favicon.ico",
+    # Telpunt voor Visitr: aantallen achter een geheim (test_metrics_aanvragen.py).
+    "/api/metrics/aanvragen",
 }
 # Token-gated: zonder geldig token een nette 4xx (geen 5xx).
 TOKEN_ROUTES = {
