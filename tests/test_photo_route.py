@@ -147,3 +147,28 @@ def test_upload_over_6mb_returns_friendly_400(client):
     assert "te groot" in resp.text
     # Geen lekkende interne framework-details.
     assert "Part exceeded maximum size" not in resp.text
+
+
+def test_jpeg_upload_is_stored_and_served(client):
+    """Een telefoon-JPEG gaat door de echte pijplijn en komt als schone WEBP terug."""
+    token = _csrf(client)
+    exif = Image.Exif()
+    exif[0x010F] = "Testcamera"
+    buf = BytesIO()
+    Image.new("RGB", (1200, 900), (200, 80, 40)).save(buf, format="JPEG", exif=exif)
+    resp = client.post(
+        "/profiel/foto",
+        headers={"X-CSRF-Token": token},
+        files={"file": ("telefoon.jpg", buf.getvalue(), "image/jpeg")},
+    )
+    assert resp.status_code == 200
+    found = re.search(rf"{settings.upload_url_prefix}/[\w-]+\.webp", resp.text)
+    assert found, "geen foto-URL in het fragment"
+
+    served = client.get(found.group(0))
+    assert served.status_code == 200
+    with Image.open(BytesIO(served.content)) as img:
+        img.load()
+        assert img.format == "WEBP"
+        assert img.width == img.height
+        assert not img.getexif()

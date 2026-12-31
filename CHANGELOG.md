@@ -3,6 +3,18 @@
 Alle noemenswaardige wijzigingen aan dit project worden hier vastgelegd.
 Volgt [Keep a Changelog](https://keepachangelog.com/) en [SemVer](https://semver.org/).
 
+## [0.129.4] - 2026-12-31
+
+### Security
+- Pillow 11.3.0 → 13.0.0, python-multipart 0.0.20 → 0.0.37 en mcp 1.28.0 → 1.30.0: lost de open GitHub-meldingen voor deze drie pakketten op, waaronder de geheugenfouten bij het lezen van een geüploade foto. Eén middelzware Pillow-melding blijft open omdat er nog geen oplossing voor is (GHSA-rr9w-vmjp-9cg9, `ImageMath`); de app gebruikt dat onderdeel niet.
+- De webcontainer draait als gebruiker `app` (uid 10001) in plaats van root. De code is voor die gebruiker alleen-lezen; schrijven kan in `/app/data`.
+
+### Changed
+- `scripts/deploy.sh` zet het bestaande volume `outbox` vóór de start op naam van `app`; zonder die stap faalt elke upload.
+
+### Added
+- Test: een JPEG van een telefoon uploaden via `/profiel/foto`, het bestand teruglezen via `/uploads` en controleren dat de EXIF weg is.
+
 ## [0.129.3] - 2026-12-31
 
 ### Fixed

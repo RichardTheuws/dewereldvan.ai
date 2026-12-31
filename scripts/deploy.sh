@@ -48,7 +48,11 @@ rm -rf "$src"
 
 # Gaat het na dit punt mis, dan staat de terugweg op het scherm.
 trap 'printf "\n[hz] Deploy niet bevestigd. Terugweg: backup %s/<laatste>.tar.gz en dump %s\n" "$BACKUP_DIR" "$dump" >&2' EXIT
-hz_compose up -d --build
+hz_compose build web
+# De container draait als gebruiker app (Dockerfile). Bestanden in het volume van vóór 0.129.4 zijn van root; zonder
+# deze stap faalt elke upload. Herhalen kan geen kwaad, en een oudere versie (root) kan er ook mee werken.
+hz_compose run --rm --no-deps -T -u root web chown -R app:app /app/data
+hz_compose up -d
 hz_wait_http "https://dewereldvan.ai/healthz" "\"revision\":\"$REVISION\""
 trap - EXIT
 hz_log "dewereldvan.ai $VERSION ($REVISION) staat live"

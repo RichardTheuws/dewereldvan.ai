@@ -5,8 +5,11 @@
 > "waar staan we"-waarheid; raakt het achter, dan misleidt het. Houd het kort —
 > details staan in `CHANGELOG.md`, de PRD's en de memory (zie pointers onderaan).
 
-**Laatste update**: 2026-12-31 · **Versie**: 0.129.3 · **Branch**: `main`
+**Laatste update**: 2026-12-31 · **Versie**: 0.129.4 · **Branch**: `main`
 
+> **0.129.4** — Pillow, python-multipart en mcp bijgewerkt (beveiliging) en de webcontainer draait niet meer als
+> root. `scripts/deploy.sh` zet het uploadvolume daarvoor op naam van `app`. Nog uit te rollen.
+>
 > **0.129.3** — Testcontainers opruimen met `docker rm -fv`, zodat het naamloze volume niet blijft staan.
 >
 > **0.129.1** — Code-review opgevolgd: proxy-headers alleen van Caddy/eigen cloudflared, geen token in
