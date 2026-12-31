@@ -5,8 +5,10 @@
 > "waar staan we"-waarheid; raakt het achter, dan misleidt het. Houd het kort —
 > details staan in `CHANGELOG.md`, de PRD's en de memory (zie pointers onderaan).
 
-**Laatste update**: 2026-12-19 · **Versie**: 0.129.1 · **Branch**: `main`
+**Laatste update**: 2026-12-31 · **Versie**: 0.129.3 · **Branch**: `main`
 
+> **0.129.3** — Testcontainers opruimen met `docker rm -fv`, zodat het naamloze volume niet blijft staan.
+>
 > **0.129.1** — Code-review opgevolgd: proxy-headers alleen van Caddy/eigen cloudflared, geen token in
 > Referer, baken of Caddy-log, database op eigen naam `dewereldvan-postgres`.
 >

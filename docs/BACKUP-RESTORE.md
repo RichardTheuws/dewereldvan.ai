@@ -38,7 +38,7 @@ gunzip -c dewereldvan-YYYY-MM-DD.sql.gz | docker exec -i dwv-restore-test \
   psql -U app -d dewereldvan -q
 docker exec dwv-restore-test psql -U app -d dewereldvan -tA \
   -c "select 'member='||count(*) from member union all select 'post='||count(*) from post;"
-docker rm -f dwv-restore-test
+docker rm -fv dwv-restore-test
 ```
 
 Vergelijk de aantallen met de live DB; gelijk = de dump is goed.

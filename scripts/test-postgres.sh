@@ -14,7 +14,7 @@ NAME="dwv-pgtest"
 PORT="${PG_TEST_PORT:-5544}"
 IMAGE="postgres:16"
 
-cleanup() { docker rm -f "$NAME" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -fv "$NAME" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 cleanup
 

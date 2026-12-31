@@ -3,6 +3,11 @@
 Alle noemenswaardige wijzigingen aan dit project worden hier vastgelegd.
 Volgt [Keep a Changelog](https://keepachangelog.com/) en [SemVer](https://semver.org/).
 
+## [0.129.3] - 2026-12-31
+
+### Fixed
+- Testcontainers opruimen neemt het naamloze volume mee (`docker rm -fv`), in `scripts/test-postgres.sh` en in de restore-dry-run van `docs/BACKUP-RESTORE.md`. Volumes met een naam blijven staan.
+
 ## [0.129.2] - 2026-12-27
 
 ### Changed
