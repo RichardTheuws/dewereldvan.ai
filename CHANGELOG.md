@@ -3,6 +3,12 @@
 Alle noemenswaardige wijzigingen aan dit project worden hier vastgelegd.
 Volgt [Keep a Changelog](https://keepachangelog.com/) en [SemVer](https://semver.org/).
 
+## [0.130.1] - 2027-01-01
+### Changed — Privacyverklaring noemt Hetzner en Telegram
+- Punt 4 van `/privacy` noemt nu ook Hetzner (server van site en database) en Telegram (melding met naam en
+  e-mailadres aan de beheerders bij een aanmelding). Tekst goedgekeurd door Richard; datum 1 januari 2027.
+- Test: `tests/test_privacy.py` zakt als een van beide regels uit de pagina verdwijnt.
+
 ## [0.130.0] - 2026-12-31
 ### Added — Telpunt voor Visitr: aanmeldingen per bron
 - `GET /api/metrics/aanvragen?van=JJJJ-MM-DD&tot=JJJJ-MM-DD` met header `x-metrics-secret` (`METRICS_SECRET`):

@@ -5,8 +5,10 @@
 > "waar staan we"-waarheid; raakt het achter, dan misleidt het. Houd het kort —
 > details staan in `CHANGELOG.md`, de PRD's en de memory (zie pointers onderaan).
 
-**Laatste update**: 2026-12-31 · **Versie**: 0.130.0 · **Branch**: `main`
+**Laatste update**: 2027-01-01 · **Versie**: 0.130.1 · **Branch**: `main`
 
+> **0.130.1** — `/privacy` noemt Hetzner en Telegram bij de partijen (punt 4).
+>
 > **0.130.0** — Telpunt `GET /api/metrics/aanvragen` voor Visitr (aanmeldingen, alleen aantallen). Nog niet
 > uitgerold; `METRICS_SECRET` moet nog in de `.env` op de server.
 >
