@@ -7,10 +7,10 @@
 
 **Laatste update**: 2027-01-01 · **Versie**: 0.130.1 · **Branch**: `main`
 
-> **0.130.1** — `/privacy` noemt Hetzner en Telegram bij de partijen (punt 4).
+> **0.130.1** — `/privacy` noemt Hetzner en Telegram bij de partijen (punt 4). Live sinds 2027-01-01.
 >
-> **0.130.0** — Telpunt `GET /api/metrics/aanvragen` voor Visitr (aanmeldingen, alleen aantallen). Nog niet
-> uitgerold; `METRICS_SECRET` moet nog in de `.env` op de server.
+> **0.130.0** — Telpunt `GET /api/metrics/aanvragen` voor Visitr (aanmeldingen, alleen aantallen). Live sinds
+> 2027-01-01 (met 0.130.1) en dicht (401) tot `METRICS_SECRET` in de `.env` op de server staat.
 >
 > **0.129.4** — Pillow, python-multipart en mcp bijgewerkt (beveiliging) en de webcontainer draait niet meer als
 > root. `scripts/deploy.sh` zet het uploadvolume daarvoor op naam van `app`. Live sinds 2026-12-31.
